@@ -22,35 +22,30 @@ tags:
 
 **Live Space:** `https://ashwaanthh-supportdesk-env.hf.space` (health: `GET /health`, reset: `POST /reset`)
 
+## The Pitch
+
+Every SaaS company is racing to put AI agents into customer support — letting a model read a ticket, decide what to do, and reply to the customer. Nobody has a reliable way to *test* whether an agent is actually good at this before it touches a real customer.
+
+`supportdesk_env` is a graded flight simulator for AI support agents. It hands an agent a realistic, messy support ticket — a billing dispute, a security incident, a routine password reset — and requires it to:
+
+1. **Investigate** — search internal docs, pull up the account
+2. **Decide** — route the ticket, set the right priority and tags
+3. **Respond** — write an internal note for the human team and a safe, accurate reply to the customer
+4. **Submit** the resolution
+
+A deterministic grader then scores the transcript from **0% to 100%**, with no human reviewer needed. That turns "is this agent good enough for support?" from a subjective guess into a repeatable, automatable number — the same role coding benchmarks play for models that write code, applied to the customer-support job.
+
+## How It Works
+
+<img src="docs/assets/pitch-flow.svg" alt="AI agent investigates a ticket, decides on routing and response, submits, then a deterministic grader produces a score" width="100%">
+
+*Editable source: [`docs/assets/pitch-flow.excalidraw`](docs/assets/pitch-flow.excalidraw) — open it at [excalidraw.com](https://excalidraw.com) (File → Open).*
+
 ## Architecture
 
-```mermaid
-flowchart LR
-  subgraph Client["Agent / Client"]
-    INF["inference.py\n(OpenAI client)"]
-    SDK["SupportDeskEnv client\n(client.py)"]
-  end
+<img src="docs/assets/architecture.svg" alt="Architecture diagram: inference.py and client.py drive the FastAPI app in a Hugging Face Docker Space, which wraps SupportDeskEnvironment, the Grader, and task data; inference.py also calls an external LLM provider" width="100%">
 
-  subgraph Space["Hugging Face Docker Space"]
-    API["FastAPI app\n(server/app.py)"]
-    ENV["SupportDeskEnvironment\n(server/supportdesk_environment.py)"]
-    GR["Grader\n(server/grader.py)"]
-    DATA["Task + rubric data\n(server/task_data.py)"]
-    UI["Optional Gradio UI\n/web/"]
-  end
-
-  LLM["LLM Provider\n(API_BASE_URL + MODEL_NAME)"]
-
-  INF -->|reset/step/state\nHTTP/WebSocket| SDK
-  SDK --> API
-  API --> ENV
-  ENV --> DATA
-  ENV --> GR
-  ENV -->|observations + rewards| API
-  API -->|responses| SDK
-  INF -->|chat.completions| LLM
-  UI --- API
-```
+*Editable source: [`docs/assets/architecture.excalidraw`](docs/assets/architecture.excalidraw) — open it at [excalidraw.com](https://excalidraw.com) (File → Open).*
 
 ## What this Hugging Face Space runs
 
@@ -181,7 +176,12 @@ Episodes allow up to **20** environment steps by default so harder tickets can c
 ├── scripts/
 │   └── validate_submission.sh
 ├── docs/
-│   └── HF_SPACE.md
+│   ├── HF_SPACE.md
+│   └── assets/
+│       ├── pitch-flow.excalidraw
+│       ├── pitch-flow.svg
+│       ├── architecture.excalidraw
+│       └── architecture.svg
 ├── server/
 │   ├── app.py
 │   ├── grader.py
