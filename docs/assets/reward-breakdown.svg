@@ -1,0 +1,46 @@
+<svg viewBox="0 0 1000 580" xmlns="http://www.w3.org/2000/svg" font-family="Segoe Print, 'Comic Sans MS', cursive, sans-serif">
+<defs><marker id="arrowhead" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1e1e1e"/></marker></defs>
+<rect x="0" y="0" width="1000" height="580" fill="#ffffff"/>
+<rect x="20" y="15" width="300" height="48" rx="14" ry="14" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="170.0" y="42.90" font-size="13" text-anchor="middle" fill="#1e1e1e">Evidence gathering (0.15)</text>
+<rect x="20" y="71" width="300" height="48" rx="14" ry="14" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="170.0" y="98.90" font-size="13" text-anchor="middle" fill="#1e1e1e">Queue accuracy (0.15)</text>
+<rect x="20" y="127" width="300" height="48" rx="14" ry="14" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="170.0" y="154.90" font-size="13" text-anchor="middle" fill="#1e1e1e">Priority accuracy (0.10)</text>
+<rect x="20" y="183" width="300" height="48" rx="14" ry="14" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="170.0" y="210.90" font-size="13" text-anchor="middle" fill="#1e1e1e">Tags, Jaccard overlap (0.15)</text>
+<rect x="20" y="239" width="300" height="48" rx="14" ry="14" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="170.0" y="266.90" font-size="13" text-anchor="middle" fill="#1e1e1e">Resolution code (0.15)</text>
+<rect x="20" y="295" width="300" height="48" rx="14" ry="14" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="170.0" y="322.90" font-size="13" text-anchor="middle" fill="#1e1e1e">Internal note coverage (0.10)</text>
+<rect x="20" y="351" width="300" height="48" rx="14" ry="14" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="170.0" y="378.90" font-size="13" text-anchor="middle" fill="#1e1e1e">Reply coverage (0.15)</text>
+<rect x="20" y="407" width="300" height="48" rx="14" ry="14" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="170.0" y="434.90" font-size="13" text-anchor="middle" fill="#1e1e1e">Submission complete (0.05)</text>
+<rect x="380" y="210" width="260" height="100" rx="14" ry="14" fill="#d0bfff" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="510.0" y="255.45" font-size="14" text-anchor="middle" fill="#1e1e1e">Weighted Partial Score</text>
+<text x="510.0" y="272.95" font-size="14" text-anchor="middle" fill="#1e1e1e">(sum of weight x component)</text>
+<polyline points="320,39 380,260" fill="none" stroke="#1e1e1e" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<polyline points="320,95 380,260" fill="none" stroke="#1e1e1e" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<polyline points="320,151 380,260" fill="none" stroke="#1e1e1e" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<polyline points="320,207 380,260" fill="none" stroke="#1e1e1e" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<polyline points="320,263 380,260" fill="none" stroke="#1e1e1e" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<polyline points="320,319 380,260" fill="none" stroke="#1e1e1e" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<polyline points="320,375 380,260" fill="none" stroke="#1e1e1e" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<polyline points="320,431 380,260" fill="none" stroke="#1e1e1e" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<rect x="380" y="350" width="260" height="70" rx="14" ry="14" fill="#fff3bf" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="510.0" y="380.77" font-size="13" text-anchor="middle" fill="#1e1e1e">score_delta =</text>
+<text x="510.0" y="397.02" font-size="13" text-anchor="middle" fill="#1e1e1e">partial_score - previous_score</text>
+<polyline points="510,310 510,350" fill="none" stroke="#1e1e1e" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<rect x="380" y="450" width="260" height="70" rx="14" ry="14" fill="#ffd8a8" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="510.0" y="480.77" font-size="13" text-anchor="middle" fill="#1e1e1e">reward =</text>
+<text x="510.0" y="497.02" font-size="13" text-anchor="middle" fill="#1e1e1e">score_delta - action_penalty</text>
+<polyline points="510,420 510,450" fill="none" stroke="#1e1e1e" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<rect x="700" y="400" width="260" height="130" rx="14" ry="14" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="830.0" y="444.52" font-size="13" text-anchor="middle" fill="#1e1e1e">Episode Score</text>
+<text x="830.0" y="460.77" font-size="13" text-anchor="middle" fill="#1e1e1e">[0.0, 1.0]</text>
+<text x="830.0" y="477.02" font-size="13" text-anchor="middle" fill="#1e1e1e">(sum of step rewards,</text>
+<text x="830.0" y="493.27" font-size="13" text-anchor="middle" fill="#1e1e1e">final score = last partial_score)</text>
+<polyline points="640,485 700,465" fill="none" stroke="#1e1e1e" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<text x="20" y="513.00" font-size="13" text-anchor="start" fill="#757575">Weights sum to 1.00. Reward is dense: recomputed every step, not sparse at episode end.</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg viewBox="0 0 1080 700" xmlns="http://www.w3.org/2000/svg" font-family="Segoe Print, 'Comic Sans MS', cursive, sans-serif">
+<defs><marker id="arrowhead" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1e1e1e"/></marker></defs>
+<rect x="0" y="0" width="1080" height="700" fill="#ffffff"/>
+<rect x="40" y="30" width="240" height="60" rx="14" ry="14" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="160.0" y="55.45" font-size="14" text-anchor="middle" fill="#1e1e1e">inference.py</text>
+<text x="160.0" y="72.95" font-size="14" text-anchor="middle" fill="#1e1e1e">(agent loop)</text>
+<rect x="420" y="30" width="300" height="60" rx="14" ry="14" fill="#d0bfff" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="570.0" y="55.77" font-size="13" text-anchor="middle" fill="#1e1e1e">Env Server</text>
+<text x="570.0" y="72.03" font-size="13" text-anchor="middle" fill="#1e1e1e">FastAPI + SupportDeskEnvironment</text>
+<rect x="860" y="30" width="180" height="60" rx="14" ry="14" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="950.0" y="55.77" font-size="13" text-anchor="middle" fill="#1e1e1e">Grader</text>
+<text x="950.0" y="72.03" font-size="13" text-anchor="middle" fill="#1e1e1e">server/grader.py</text>
+<polyline points="160,90 160,640" fill="none" stroke="#868e96" stroke-width="2.5" stroke-dasharray="6 5"/>
+<polyline points="570,90 570,640" fill="none" stroke="#868e96" stroke-width="2.5" stroke-dasharray="6 5"/>
+<polyline points="950,90 950,640" fill="none" stroke="#868e96" stroke-width="2.5" stroke-dasharray="6 5"/>
+<polyline points="160,130 570,130" fill="none" stroke="#1e1e1e" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<text x="365.0" y="124.0" font-size="13" text-anchor="middle" fill="#1e1e1e">reset()</text>
+<polyline points="570,165 160,165" fill="none" stroke="#1e1e1e" stroke-width="2.5" marker-end="url(#arrowhead)" stroke-dasharray="6 5"/>
+<text x="365.0" y="159.0" font-size="13" text-anchor="middle" fill="#1e1e1e">observation: phase=task_selection</text>
+<polyline points="160,205 570,205" fill="none" stroke="#1e1e1e" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<text x="365.0" y="199.0" font-size="13" text-anchor="middle" fill="#1e1e1e">step(select_task)</text>
+<polyline points="570,240 950,240" fill="none" stroke="#1e1e1e" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<text x="760.0" y="234.0" font-size="13" text-anchor="middle" fill="#1e1e1e">evaluate_task_progress()</text>
+<polyline points="950,270 570,270" fill="none" stroke="#1e1e1e" stroke-width="2.5" marker-end="url(#arrowhead)" stroke-dasharray="6 5"/>
+<text x="760.0" y="264.0" font-size="13" text-anchor="middle" fill="#1e1e1e">RewardBreakdown</text>
+<polyline points="570,305 160,305" fill="none" stroke="#1e1e1e" stroke-width="2.5" marker-end="url(#arrowhead)" stroke-dasharray="6 5"/>
+<text x="365.0" y="299.0" font-size="13" text-anchor="middle" fill="#1e1e1e">observation: phase=task_workbench</text>
+<rect x="190" y="335" width="720" height="90" rx="14" ry="14" fill="#fff3bf" stroke="#1e1e1e" stroke-width="2.5" stroke-dasharray="6 5"/>
+<text x="550.0" y="359.52" font-size="13" text-anchor="middle" fill="#1e1e1e">loop until submit() or steps_remaining == 0:</text>
+<text x="550.0" y="375.77" font-size="13" text-anchor="middle" fill="#1e1e1e">search_docs / open_resource / set_priority / set_queue /</text>
+<text x="550.0" y="392.02" font-size="13" text-anchor="middle" fill="#1e1e1e">set_tags / set_resolution_code / save_internal_note / save_reply</text>
+<text x="550.0" y="408.27" font-size="13" text-anchor="middle" fill="#1e1e1e">(each step re-scored by Grader; reward = score_delta - action_penalty)</text>
+<polyline points="160,460 570,460" fill="none" stroke="#1e1e1e" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<text x="365.0" y="454.0" font-size="13" text-anchor="middle" fill="#1e1e1e">submit()</text>
+<polyline points="570,495 950,495" fill="none" stroke="#1e1e1e" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<text x="760.0" y="489.0" font-size="13" text-anchor="middle" fill="#1e1e1e">final evaluate_task_progress()</text>
+<polyline points="950,525 570,525" fill="none" stroke="#1e1e1e" stroke-width="2.5" marker-end="url(#arrowhead)" stroke-dasharray="6 5"/>
+<text x="760.0" y="519.0" font-size="13" text-anchor="middle" fill="#1e1e1e">final RewardBreakdown (score in [0,1])</text>
+<polyline points="570,555 160,555" fill="none" stroke="#1e1e1e" stroke-width="2.5" marker-end="url(#arrowhead)" stroke-dasharray="6 5"/>
+<text x="365.0" y="549.0" font-size="13" text-anchor="middle" fill="#1e1e1e">observation: phase=completed, final score</text>
+<rect x="40" y="590" width="400" height="90" rx="14" ry="14" fill="#c3fae8" stroke="#1e1e1e" stroke-width="2.5" stroke-dasharray="6 5"/>
+<text x="240.0" y="614.52" font-size="13" text-anchor="middle" fill="#1e1e1e">stdout contract (required for grading):</text>
+<text x="240.0" y="630.77" font-size="13" text-anchor="middle" fill="#1e1e1e">[START] task_id=...</text>
+<text x="240.0" y="647.02" font-size="13" text-anchor="middle" fill="#1e1e1e">[STEP] n=.. reward=.. score=..</text>
+<text x="240.0" y="663.27" font-size="13" text-anchor="middle" fill="#1e1e1e">[END] score=.. (per task)</text>
+</svg>
