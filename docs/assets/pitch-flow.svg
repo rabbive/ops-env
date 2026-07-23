@@ -1,24 +1,29 @@
-<svg viewBox="0 0 1080 460" xmlns="http://www.w3.org/2000/svg" font-family="Segoe Print, 'Comic Sans MS', cursive, sans-serif">
+<svg viewBox="0 0 1520 260" xmlns="http://www.w3.org/2000/svg" font-family="Segoe Print, 'Comic Sans MS', cursive, sans-serif">
 <defs><marker id="arrowhead" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1e1e1e"/></marker></defs>
-<rect x="0" y="0" width="1080" height="460" fill="#ffffff"/>
-<rect x="40" y="60" width="260" height="110" rx="14" ry="14" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2.5"/>
-<rect x="380" y="60" width="280" height="110" rx="14" ry="14" fill="#ffec99" stroke="#1e1e1e" stroke-width="2.5"/>
-<rect x="740" y="60" width="300" height="110" rx="14" ry="14" fill="#d0bfff" stroke="#1e1e1e" stroke-width="2.5"/>
-<rect x="740" y="300" width="300" height="100" rx="14" ry="14" fill="#ffd8a8" stroke="#1e1e1e" stroke-width="2.5"/>
-<rect x="380" y="300" width="280" height="100" rx="14" ry="14" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2.5"/>
-<rect x="40" y="300" width="260" height="100" rx="14" ry="14" fill="#ffc9c9" stroke="#1e1e1e" stroke-width="2.5"/>
-<text x="170.0" y="129.8" font-size="17" text-anchor="middle" fill="#1e1e1e">AI Support Agent</text>
-<text x="520.0" y="119.175" font-size="17" text-anchor="middle" fill="#1e1e1e">Investigates</text>
-<text x="520.0" y="140.425" font-size="17" text-anchor="middle" fill="#1e1e1e">(searches docs, opens records)</text>
-<text x="890.0" y="108.55" font-size="17" text-anchor="middle" fill="#1e1e1e">Decides &amp; Responds</text>
-<text x="890.0" y="129.8" font-size="17" text-anchor="middle" fill="#1e1e1e">(routes ticket, sets priority,</text>
-<text x="890.0" y="151.05" font-size="17" text-anchor="middle" fill="#1e1e1e">writes internal note + reply)</text>
-<text x="890.0" y="364.8" font-size="17" text-anchor="middle" fill="#1e1e1e">Submits Final Resolution</text>
-<text x="520.0" y="364.8" font-size="17" text-anchor="middle" fill="#1e1e1e">Deterministic Grader</text>
-<text x="170.0" y="364.8" font-size="17" text-anchor="middle" fill="#1e1e1e">Score: 0% → 100%</text>
-<polyline points="300,115.0 380,115.0" fill="none" stroke="#1e1e1e" stroke-width="2.5" marker-end="url(#arrowhead)"/>
-<polyline points="660,115.0 740,115.0" fill="none" stroke="#1e1e1e" stroke-width="2.5" marker-end="url(#arrowhead)"/>
-<polyline points="890.0,170 890.0,300" fill="none" stroke="#1e1e1e" stroke-width="2.5" marker-end="url(#arrowhead)"/>
-<polyline points="740,350.0 660,350.0" fill="none" stroke="#1e1e1e" stroke-width="2.5" marker-end="url(#arrowhead)"/>
-<polyline points="380,350.0 300,350.0" fill="none" stroke="#1e1e1e" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<rect x="0" y="0" width="1520" height="260" fill="#ffffff"/>
+<rect x="20" y="65" width="230" height="130" rx="14" ry="14" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="135.0" y="125.45" font-size="14" text-anchor="middle" fill="#1e1e1e">AI Support</text>
+<text x="135.0" y="142.95" font-size="14" text-anchor="middle" fill="#1e1e1e">Agent</text>
+<rect x="270" y="65" width="230" height="130" rx="14" ry="14" fill="#fff3bf" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="385.0" y="116.70" font-size="14" text-anchor="middle" fill="#1e1e1e">Investigates</text>
+<text x="385.0" y="134.20" font-size="14" text-anchor="middle" fill="#1e1e1e">(searches docs, opens</text>
+<text x="385.0" y="151.70" font-size="14" text-anchor="middle" fill="#1e1e1e">account records)</text>
+<rect x="520" y="65" width="230" height="130" rx="14" ry="14" fill="#d0bfff" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="635.0" y="116.70" font-size="14" text-anchor="middle" fill="#1e1e1e">Decides &amp; Responds</text>
+<text x="635.0" y="134.20" font-size="14" text-anchor="middle" fill="#1e1e1e">(routes ticket, sets priority,</text>
+<text x="635.0" y="151.70" font-size="14" text-anchor="middle" fill="#1e1e1e">writes note + reply)</text>
+<rect x="770" y="65" width="230" height="130" rx="14" ry="14" fill="#ffd8a8" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="885.0" y="125.45" font-size="14" text-anchor="middle" fill="#1e1e1e">Submits Final</text>
+<text x="885.0" y="142.95" font-size="14" text-anchor="middle" fill="#1e1e1e">Resolution</text>
+<rect x="1020" y="65" width="230" height="130" rx="14" ry="14" fill="#c3fae8" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="1135.0" y="125.45" font-size="14" text-anchor="middle" fill="#1e1e1e">Deterministic</text>
+<text x="1135.0" y="142.95" font-size="14" text-anchor="middle" fill="#1e1e1e">Grader</text>
+<rect x="1270" y="65" width="230" height="130" rx="14" ry="14" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="1385.0" y="125.45" font-size="14" text-anchor="middle" fill="#1e1e1e">Score</text>
+<text x="1385.0" y="142.95" font-size="14" text-anchor="middle" fill="#1e1e1e">0% -&gt; 100%</text>
+<polyline points="250,130 270,130" fill="none" stroke="#1e1e1e" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<polyline points="500,130 520,130" fill="none" stroke="#1e1e1e" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<polyline points="750,130 770,130" fill="none" stroke="#1e1e1e" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<polyline points="1000,130 1020,130" fill="none" stroke="#1e1e1e" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<polyline points="1250,130 1270,130" fill="none" stroke="#1e1e1e" stroke-width="2.5" marker-end="url(#arrowhead)"/>
 </svg>

@@ -1,0 +1,39 @@
+<svg viewBox="0 0 1420 420" xmlns="http://www.w3.org/2000/svg" font-family="Segoe Print, 'Comic Sans MS', cursive, sans-serif">
+<defs><marker id="arrowhead" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1e1e1e"/></marker></defs>
+<rect x="0" y="0" width="1420" height="420" fill="#ffffff"/>
+<rect x="20" y="60" width="200" height="110" rx="14" ry="14" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="120.0" y="110.45" font-size="14" text-anchor="middle" fill="#1e1e1e">Local Repo</text>
+<text x="120.0" y="127.95" font-size="14" text-anchor="middle" fill="#1e1e1e">(ops-env)</text>
+<rect x="250" y="60" width="200" height="110" rx="14" ry="14" fill="#ffec99" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="350.0" y="110.45" font-size="14" text-anchor="middle" fill="#1e1e1e">docker build -t</text>
+<text x="350.0" y="127.95" font-size="14" text-anchor="middle" fill="#1e1e1e">supportdesk-env:latest</text>
+<rect x="480" y="60" width="200" height="110" rx="14" ry="14" fill="#d0bfff" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="580.0" y="110.45" font-size="14" text-anchor="middle" fill="#1e1e1e">openenv push</text>
+<text x="580.0" y="127.95" font-size="14" text-anchor="middle" fill="#1e1e1e">--repo-id &lt;org&gt;/space</text>
+<rect x="710" y="60" width="200" height="110" rx="14" ry="14" fill="#ffd8a8" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="810.0" y="110.45" font-size="14" text-anchor="middle" fill="#1e1e1e">HF Docker Space</text>
+<text x="810.0" y="127.95" font-size="14" text-anchor="middle" fill="#1e1e1e">builds container</text>
+<rect x="940" y="60" width="200" height="110" rx="14" ry="14" fill="#c3fae8" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="1040.0" y="110.45" font-size="14" text-anchor="middle" fill="#1e1e1e">GET /health</text>
+<text x="1040.0" y="127.95" font-size="14" text-anchor="middle" fill="#1e1e1e">healthcheck</text>
+<rect x="1170" y="60" width="200" height="110" rx="14" ry="14" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="1270.0" y="110.45" font-size="14" text-anchor="middle" fill="#1e1e1e">Live Space</text>
+<text x="1270.0" y="127.95" font-size="14" text-anchor="middle" fill="#1e1e1e">https://...hf.space</text>
+<polyline points="220,115 250,115" fill="none" stroke="#1e1e1e" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<polyline points="450,115 480,115" fill="none" stroke="#1e1e1e" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<polyline points="680,115 710,115" fill="none" stroke="#1e1e1e" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<polyline points="910,115 940,115" fill="none" stroke="#1e1e1e" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<polyline points="1140,115 1170,115" fill="none" stroke="#1e1e1e" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<rect x="250" y="280" width="660" height="100" rx="14" ry="14" fill="#eebefa" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="580.0" y="325.12" font-size="15" text-anchor="middle" fill="#1e1e1e">scripts/validate-submission.sh</text>
+<text x="580.0" y="343.88" font-size="15" text-anchor="middle" fill="#1e1e1e">(organizer's 3-step check)</text>
+<rect x="970" y="280" width="220" height="100" rx="14" ry="14" fill="#ffec99" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="1080.0" y="325.45" font-size="14" text-anchor="middle" fill="#1e1e1e">openenv validate</text>
+<text x="1080.0" y="342.95" font-size="14" text-anchor="middle" fill="#1e1e1e">--verbose</text>
+<polyline points="400,280 350,170" fill="none" stroke="#1e1e1e" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<text x="375.0" y="219.0" font-size="13" text-anchor="middle" fill="#1e1e1e">rebuild check</text>
+<polyline points="750,280 750,210 1270,210 1270,170" fill="none" stroke="#1e1e1e" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<text x="1010.0" y="219.0" font-size="13" text-anchor="middle" fill="#1e1e1e">/reset ping</text>
+<polyline points="910,320 970,320" fill="none" stroke="#1e1e1e" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<text x="940.0" y="314.0" font-size="13" text-anchor="middle" fill="#1e1e1e">package check</text>
+</svg>

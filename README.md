@@ -47,6 +47,14 @@ A deterministic grader then scores the transcript from **0% to 100%**, with no h
 
 *Editable source: [`docs/assets/architecture.excalidraw`](docs/assets/architecture.excalidraw) — open it at [excalidraw.com](https://excalidraw.com) (File → Open).*
 
+## Episode Walkthrough
+
+What actually happens over the wire during one graded episode — `reset()`, a loop of typed actions re-scored on every step, `submit()`, and the stdout contract the evaluation harness parses:
+
+<img src="docs/assets/episode-sequence.svg" alt="Sequence diagram: inference.py calls reset() and step() against the Env Server, which calls the Grader on every step; after submit() the Env Server returns a final score; inference.py logs START, STEP, and END markers to stdout" width="100%">
+
+*Editable source: [`docs/assets/episode-sequence.excalidraw`](docs/assets/episode-sequence.excalidraw) — open it at [excalidraw.com](https://excalidraw.com) (File → Open).*
+
 ## What this Hugging Face Space runs
 
 This **Docker Space** hosts the **`supportdesk_env`** OpenEnv server: a **FastAPI** app on port **8000** (see `Dockerfile` and `server/app.py`) built from [`openenv-core`](https://github.com/meta-pytorch/OpenEnv). When the container is healthy you get:
@@ -59,7 +67,7 @@ This **Docker Space** hosts the **`supportdesk_env`** OpenEnv server: a **FastAP
 
 **What it does (task):** each episode is a fake support ticket. An agent must **select a task**, **search** and **open** internal resources, set **queue / priority / tags / resolution**, **save** an internal note and a customer **reply**, then **submit**. The server grades deterministically; scripted gold trajectories reach a **1.0** ceiling (see **Baselines** below).
 
-**For remote eval or LLM baselines:** point clients at this Space’s public URL (for example `https://ashwaanthh-supportdesk-env.hf.space`) as `ENV_BASE_URL`, or `http://127.0.0.1:8000` when code runs **inside** the same container. Configure LLM API keys as **Space secrets**—see [`docs/HF_SPACE.md`](docs/HF_SPACE.md).
+**For remote eval or LLM baselines:** point clients at this Space's public URL (for example `https://ashwaanthh-supportdesk-env.hf.space`) as `ENV_BASE_URL`, or `http://127.0.0.1:8000` when code runs **inside** the same container. Configure LLM API keys as **Space secrets**—see [`docs/HF_SPACE.md`](docs/HF_SPACE.md).
 
 ---
 
@@ -138,16 +146,22 @@ An enterprise admin reports unexpected token activity, a seat spike, and billing
 
 ## Reward Function
 
-The environment computes a deterministic partial score in `[0.0, 1.0]` from:
+The environment computes a deterministic partial score in `[0.0, 1.0]` as a weighted sum of eight components (weights from `server/grader.py`):
 
-- evidence gathering from discovered and opened resources
-- queue accuracy
-- priority accuracy
-- tag quality
-- resolution code accuracy
-- internal note coverage
-- reply coverage
-- explicit submission completeness
+<img src="docs/assets/reward-breakdown.svg" alt="Reward breakdown diagram: eight weighted components (evidence, queue, priority, tags, resolution, internal note, reply, completion) sum into a weighted partial score, which feeds score_delta and then reward = score_delta - action_penalty, accumulating into the final episode score in [0.0, 1.0]" width="100%">
+
+*Editable source: [`docs/assets/reward-breakdown.excalidraw`](docs/assets/reward-breakdown.excalidraw) — open it at [excalidraw.com](https://excalidraw.com) (File → Open).*
+
+| Component | Weight |
+| --- | ---: |
+| Evidence gathering (discovered + opened resources) | 0.15 |
+| Queue accuracy | 0.15 |
+| Priority accuracy | 0.10 |
+| Tag quality (Jaccard overlap) | 0.15 |
+| Resolution code accuracy | 0.15 |
+| Internal note coverage | 0.10 |
+| Reply coverage | 0.15 |
+| Explicit submission completeness | 0.05 |
 
 Each step reward is:
 
@@ -178,10 +192,11 @@ Episodes allow up to **20** environment steps by default so harder tickets can c
 ├── docs/
 │   ├── HF_SPACE.md
 │   └── assets/
-│       ├── pitch-flow.excalidraw
-│       ├── pitch-flow.svg
-│       ├── architecture.excalidraw
-│       └── architecture.svg
+│       ├── pitch-flow.excalidraw / .svg
+│       ├── architecture.excalidraw / .svg
+│       ├── episode-sequence.excalidraw / .svg
+│       ├── deployment-pipeline.excalidraw / .svg
+│       └── reward-breakdown.excalidraw / .svg
 ├── server/
 │   ├── app.py
 │   ├── grader.py
@@ -202,7 +217,7 @@ uv sync
 
 ### Run the official validator (recommended for submission)
 
-This matches the organizer’s 3-step check: Space `/reset` ping, `docker build`, and `openenv validate`.
+This matches the organizer's 3-step check: Space `/reset` ping, `docker build`, and `openenv validate`.
 
 ```bash
 PATH="$(pwd)/.venv/bin:$PATH" bash scripts/validate-submission.sh https://ashwaanthh-supportdesk-env.hf.space .
@@ -267,16 +282,16 @@ uv run python inference.py --scripted
 
 - `API_BASE_URL`
 - `MODEL_NAME`
-- `HF_TOKEN` or `OPENAI_API_KEY`
+- `HF_TOKEN` (required — there is no `OPENAI_API_KEY` fallback)
 
-Optional: `ENV_BASE_URL` pointing at a running server (recommended for judges and CI). If unset, the client tries `SupportDeskEnv.from_docker_image` using `ENV_IMAGE_NAME` (default `supportdesk-env:latest`).
+Optional: `ENV_BASE_URL` pointing at a running server (recommended for judges and CI). If unset, the client tries `SupportDeskEnv.from_docker_image` using `LOCAL_IMAGE_NAME`; if that's unset too, it falls back to `http://127.0.0.1:8000` (for validator runs co-located with the server).
 
 **Required stdout format for evaluation**: `inference.py` emits exactly `[START]`, `[STEP]`, and `[END]` key=value lines per task as specified by the organizer sample script.
 
 ```bash
-export API_BASE_URL="https://api.openai.com/v1"
-export MODEL_NAME="gpt-4.1-mini"
-export OPENAI_API_KEY="..."
+export API_BASE_URL="https://router.huggingface.co/v1"
+export MODEL_NAME="Qwen/Qwen2.5-72B-Instruct"
+export HF_TOKEN="..."
 export ENV_BASE_URL="http://localhost:8000"
 uv run python inference.py
 ```
@@ -298,6 +313,10 @@ The scripted ceiling is **1.00** on all tasks; LLM scores below that reflect the
 
 This repository is structured as a Docker Space (`sdk: docker`, `app_port: 8000`). See [`docs/HF_SPACE.md`](docs/HF_SPACE.md) for secrets, health checks, and inference against the deployed URL.
 
+<img src="docs/assets/deployment-pipeline.svg" alt="Deployment pipeline: local repo builds with docker build, pushes via openenv push to a Hugging Face Docker Space, which builds the container and serves a health check at a live Space URL; the validator script checks all three stages before submission" width="100%">
+
+*Editable source: [`docs/assets/deployment-pipeline.excalidraw`](docs/assets/deployment-pipeline.excalidraw) — open it at [excalidraw.com](https://excalidraw.com) (File → Open).*
+
 After logging in with the Hugging Face CLI (`hf auth login` or `HF_TOKEN` in the environment), push with:
 
 ```bash
@@ -315,4 +334,5 @@ The container sets `ENABLE_WEB_INTERFACE=true`, so a Gradio control panel is mou
 
 - The environment is fully deterministic. No randomness is used after task selection.
 - The hidden rubric is kept server-side only; `state()` exposes operational state but not answer keys.
+- `HF_TOKEN` is the single required credential for LLM inference; there is no `OPENAI_API_KEY` fallback.
 - The project is designed to run within the target constraint of 2 vCPU and 8 GB RAM.
