@@ -1,20 +1,4 @@
----
-title: Support Desk Environment
-emoji: 📨
-colorFrom: blue
-colorTo: green
-sdk: docker
-pinned: false
-app_port: 8000
-base_path: /web
-short_description: OpenEnv B2B support triage benchmark
-tags:
-- openenv
-- fastapi
-- benchmark
-- reinforcement-learning
-- evaluation
----
+
 
 # Support Desk Environment
 
