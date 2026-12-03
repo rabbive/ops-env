@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from typing import Any, Literal, Optional
+from typing import Annotated, Any, Literal, Optional
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, StringConstraints, model_validator
 
 try:
     from .compat import Action, Observation, State
@@ -32,6 +32,15 @@ ResolutionName = Literal[
     "security_escalation",
     "request_more_info",
 ]
+
+# Input bounds for client-supplied action fields. The server stores text and
+# tags in the draft and echoes them back on every observation, so unbounded
+# values would let one client inflate memory and response size.
+MAX_ID_LENGTH = 128
+MAX_QUERY_LENGTH = 500
+MAX_TEXT_LENGTH = 4000
+MAX_TAGS = 20
+MAX_TAG_LENGTH = 64
 
 
 class TaskCard(BaseModel):
@@ -84,7 +93,11 @@ class DraftState(BaseModel):
 
 
 class RewardBreakdown(BaseModel):
-    """Detailed scoring state used for reward shaping and debugging."""
+    """Detailed scoring state used for reward shaping and debugging.
+
+    Rubric components other than ``evidence_score`` are ``None`` while an
+    episode is in progress and are filled in when it ends.
+    """
 
     partial_score: float = 0.0
     previous_score: float = 0.0
@@ -92,13 +105,13 @@ class RewardBreakdown(BaseModel):
     action_penalty: float = 0.0
     final_reward: float = 0.0
     evidence_score: float = 0.0
-    queue_score: float = 0.0
-    priority_score: float = 0.0
-    tags_score: float = 0.0
-    resolution_score: float = 0.0
-    internal_note_score: float = 0.0
-    reply_score: float = 0.0
-    completion_score: float = 0.0
+    queue_score: Optional[float] = 0.0
+    priority_score: Optional[float] = 0.0
+    tags_score: Optional[float] = 0.0
+    resolution_score: Optional[float] = 0.0
+    internal_note_score: Optional[float] = 0.0
+    reply_score: Optional[float] = 0.0
+    completion_score: Optional[float] = 0.0
 
 
 class Reward(BaseModel):
@@ -120,18 +133,27 @@ class SupportDeskAction(Action):
     """Single action surface for support desk operations."""
 
     operation: OperationName = Field(..., description="Action type to execute.")
-    task_id: Optional[str] = Field(default=None, description="Task identifier to select.")
-    query: Optional[str] = Field(default=None, description="Search query for internal docs.")
-    resource_id: Optional[str] = Field(default=None, description="Internal resource to open.")
+    task_id: Optional[str] = Field(
+        default=None, max_length=MAX_ID_LENGTH, description="Task identifier to select."
+    )
+    query: Optional[str] = Field(
+        default=None, max_length=MAX_QUERY_LENGTH, description="Search query for internal docs."
+    )
+    resource_id: Optional[str] = Field(
+        default=None, max_length=MAX_ID_LENGTH, description="Internal resource to open."
+    )
     priority: Optional[PriorityName] = Field(default=None, description="Ticket priority.")
     queue: Optional[QueueName] = Field(default=None, description="Ticket routing queue.")
-    tags: list[str] = Field(default_factory=list, description="Normalized ticket tags.")
+    tags: list[Annotated[str, StringConstraints(max_length=MAX_TAG_LENGTH)]] = Field(
+        default_factory=list, max_length=MAX_TAGS, description="Normalized ticket tags."
+    )
     resolution_code: Optional[ResolutionName] = Field(
         default=None,
         description="Final resolution code.",
     )
     text: Optional[str] = Field(
         default=None,
+        max_length=MAX_TEXT_LENGTH,
         description="Free-text note or reply body depending on the operation.",
     )
 
@@ -142,10 +164,16 @@ class SupportDeskAction(Action):
             return data
         normalized = dict(data)
         raw_tags = normalized.get("tags", []) or []
-        deduped_tags = []
+        # Leave oversized or malformed input untouched so the field constraints
+        # reject it as a normal validation error, without walking a huge list.
+        if not isinstance(raw_tags, (list, tuple)) or len(raw_tags) > MAX_TAGS:
+            return normalized
+        deduped_tags: list[str] = []
+        seen: set[str] = set()
         for tag in raw_tags:
             clean_tag = str(tag).strip().lower()
-            if clean_tag and clean_tag not in deduped_tags:
+            if clean_tag and clean_tag not in seen:
+                seen.add(clean_tag)
                 deduped_tags.append(clean_tag)
         normalized["tags"] = deduped_tags
         if normalized.get("text") is not None:

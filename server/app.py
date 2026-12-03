@@ -12,9 +12,11 @@ except ImportError:  # pragma: no cover - source-tree fallback
 
 try:
     from ..models import SupportDeskAction, SupportDeskObservation
+    from .auth import TokenAuthMiddleware
     from .supportdesk_environment import SupportDeskEnvironment
 except ImportError:  # pragma: no cover - source-tree fallback
     from models import SupportDeskAction, SupportDeskObservation
+    from server.auth import TokenAuthMiddleware
     from server.supportdesk_environment import SupportDeskEnvironment
 
 app = create_app(
@@ -23,6 +25,8 @@ app = create_app(
     SupportDeskObservation,
     env_name="supportdesk_env",
 )
+# No-op unless SUPPORTDESK_API_TOKEN is set; see server/auth.py.
+app.add_middleware(TokenAuthMiddleware)
 
 
 def main() -> None:

@@ -109,8 +109,8 @@ Enumerated values:
 - `current_draft`: queue, priority, tags, resolution code, internal note, reply
 - `recent_feedback`: environment hints about progress or invalid behavior
 - `steps_remaining`
-- `score`: current shaped score estimate
-- `reward_breakdown`
+- `score`: evidence score during the episode, final graded score once it ends
+- `reward_breakdown`: rubric components are `null` until the episode ends
 
 `state()` returns the public `SupportDeskState`, which tracks the current task, opened resources, search history, draft content, action history, and last score.
 
@@ -153,7 +153,11 @@ Each step reward is:
 reward = current_partial_score - previous_partial_score - action_penalty
 ```
 
-Penalties apply to invalid actions, repeated no-progress actions, empty saves, and premature submission. This gives dense trajectory feedback instead of a single sparse reward at episode end.
+Penalties apply to invalid actions, repeated no-progress actions, empty saves, and premature submission.
+
+While an episode is running, only the evidence component is scored. Queue, priority, tags, resolution, note, reply and completion are graded once, on the step that ends the episode (submit or the step limit), and their fields in `reward_breakdown` are `null` until then. Otherwise an agent could try each queue or priority value and read the right answer off the step reward. Rewards still add up to the final score minus penalties. For local reward-shaping experiments, set `SUPPORTDESK_DENSE_REWARDS=1` to score every component on every step.
+
+Notes and replies earn text credit only when they contain the rubric keywords inside real sentences: a bare keyword list scores 0, and a reply that contains a forbidden term (such as asking for a password) also scores 0 for the reply component.
 
 Episodes allow up to **20** environment steps by default so harder tickets can complete (search, multiple document opens, draft fields, submit) without hitting the limit early.
 

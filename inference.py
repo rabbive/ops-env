@@ -93,13 +93,25 @@ SYSTEM_PROMPT = textwrap.dedent(
 # Structured stdout logging (matches organizer format exactly)
 # ---------------------------------------------------------------------------
 
+_CONTROL_CHARS = re.compile(r"[\x00-\x1f\x7f\u2028\u2029]+")
+
+
+def _one_line(value: str) -> str:
+    """Collapse control characters so model text cannot start a new log record."""
+    return _CONTROL_CHARS.sub(" ", value)
+
+
 def log_start(task: str, env: str, model: str) -> None:
-    print(f"[START] task={task} env={env} model={model}", flush=True)
+    print(
+        f"[START] task={_one_line(task)} env={_one_line(env)} model={_one_line(model)}",
+        flush=True,
+    )
 
 
 def log_step(step: int, action: str, reward: float, done: bool, error: Optional[str]) -> None:
     done_val = str(done).lower()
-    error_val = error if error else "null"
+    action = _one_line(action)
+    error_val = _one_line(error) if error else "null"
     print(
         f"[STEP] step={step} action={action} reward={reward:.2f} done={done_val} error={error_val}",
         flush=True,

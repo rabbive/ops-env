@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import re
 from copy import deepcopy
 from typing import Any, Optional
@@ -20,7 +21,7 @@ try:
         SupportDeskState,
         TaskCard,
     )
-    from .grader import evaluate_task_progress
+    from .grader import evaluate_task_progress, visible_breakdown
     from .task_data import TASK_INDEX, TASKS
 except ImportError:  # pragma: no cover - source-tree fallback
     from compat import Environment
@@ -35,26 +36,30 @@ except ImportError:  # pragma: no cover - source-tree fallback
         SupportDeskState,
         TaskCard,
     )
-    from server.grader import evaluate_task_progress
+    from server.grader import evaluate_task_progress, visible_breakdown
     from server.task_data import TASK_INDEX, TASKS
 
 
 class SupportDeskEnvironment(Environment):
     """Deterministic support-triage environment."""
 
-    def __init__(self, max_steps: int = 20):
+    def __init__(self, max_steps: int = 20, dense_rewards: Optional[bool] = None):
         self.max_steps = max_steps
+        # Dense rewards score every rubric component on every step. That is
+        # useful for local reward shaping experiments, but it lets an agent
+        # read the answer key from step rewards, so it is off by default.
+        if dense_rewards is None:
+            dense_rewards = os.getenv("SUPPORTDESK_DENSE_REWARDS", "0").lower() in (
+                "1",
+                "true",
+                "yes",
+            )
+        self.dense_rewards = dense_rewards
         self._state = SupportDeskState(episode_id=str(uuid4()), step_count=0)
         self._last_open_resource_id: Optional[str] = None
         self._last_search_results: list[SearchResult] = []
         self._recent_feedback: list[str] = []
-        self._last_breakdown = evaluate_task_progress(
-            task=TASKS[0],
-            draft=DraftState(),
-            opened_resource_ids=[],
-            discovered_resource_ids=[],
-            submitted=False,
-        )
+        self._last_breakdown = self._evaluate(previous_score=0.0, action_penalty=0.0, reveal=False)
 
     def reset(
         self,
@@ -73,13 +78,7 @@ class SupportDeskEnvironment(Environment):
         self._recent_feedback = [
             "Select one of the available support tickets to begin the episode."
         ]
-        self._last_breakdown = evaluate_task_progress(
-            task=TASKS[0],
-            draft=DraftState(),
-            opened_resource_ids=[],
-            discovered_resource_ids=[],
-            submitted=False,
-        )
+        self._last_breakdown = self._evaluate(previous_score=0.0, action_penalty=0.0, reveal=False)
         return self._build_observation(reward=0.0, done=False)
 
     def step(self, action: SupportDeskAction, **_kwargs: Any) -> SupportDeskObservation:
@@ -187,10 +186,6 @@ class SupportDeskEnvironment(Environment):
 
         self._append_action_history(action)
 
-        breakdown = self._evaluate(previous_score=previous_score, action_penalty=action_penalty)
-        self._state.last_score = breakdown.partial_score
-        self._last_breakdown = breakdown
-
         done = self._state.phase == "completed"
         if self._state.step_count >= self.max_steps and not done:
             self._recent_feedback.append(
@@ -199,12 +194,14 @@ class SupportDeskEnvironment(Environment):
             done = True
             self._state.phase = "completed"
             self._state.submitted = False
-            breakdown = self._evaluate(
-                previous_score=previous_score,
-                action_penalty=action_penalty,
-            )
-            self._state.last_score = breakdown.partial_score
-            self._last_breakdown = breakdown
+
+        breakdown = self._evaluate(
+            previous_score=previous_score,
+            action_penalty=action_penalty,
+            reveal=done,
+        )
+        self._state.last_score = breakdown.partial_score
+        self._last_breakdown = breakdown
 
         return self._build_observation(reward=breakdown.final_reward, done=done)
 
@@ -347,15 +344,21 @@ class SupportDeskEnvironment(Environment):
         current = action.model_dump(exclude_none=True)
         return previous == current
 
-    def _evaluate(self, previous_score: float, action_penalty: float):
+    def _evaluate(self, previous_score: float, action_penalty: float, reveal: bool):
         task = self._current_task() or TASKS[0]
-        return evaluate_task_progress(
+        full = evaluate_task_progress(
             task=task,
             draft=self._state.draft,
             opened_resource_ids=self._state.opened_resource_ids,
             discovered_resource_ids=self._state.discovered_resource_ids,
             submitted=self._state.submitted,
             previous_score=previous_score,
+            action_penalty=action_penalty,
+        )
+        return visible_breakdown(
+            full,
+            reveal=reveal or self.dense_rewards,
+            previous_visible=previous_score,
             action_penalty=action_penalty,
         )
 
