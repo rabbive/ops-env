@@ -93,7 +93,11 @@ class DraftState(BaseModel):
 
 
 class RewardBreakdown(BaseModel):
-    """Detailed scoring state used for reward shaping and debugging."""
+    """Detailed scoring state used for reward shaping and debugging.
+
+    Rubric components other than ``evidence_score`` are ``None`` while an
+    episode is in progress and are filled in when it ends.
+    """
 
     partial_score: float = 0.0
     previous_score: float = 0.0
@@ -101,13 +105,13 @@ class RewardBreakdown(BaseModel):
     action_penalty: float = 0.0
     final_reward: float = 0.0
     evidence_score: float = 0.0
-    queue_score: float = 0.0
-    priority_score: float = 0.0
-    tags_score: float = 0.0
-    resolution_score: float = 0.0
-    internal_note_score: float = 0.0
-    reply_score: float = 0.0
-    completion_score: float = 0.0
+    queue_score: Optional[float] = 0.0
+    priority_score: Optional[float] = 0.0
+    tags_score: Optional[float] = 0.0
+    resolution_score: Optional[float] = 0.0
+    internal_note_score: Optional[float] = 0.0
+    reply_score: Optional[float] = 0.0
+    completion_score: Optional[float] = 0.0
 
 
 class Reward(BaseModel):
