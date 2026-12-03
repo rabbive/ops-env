@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from typing import Any, Literal, Optional
+from typing import Annotated, Any, Literal, Optional
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, StringConstraints, model_validator
 
 try:
     from .compat import Action, Observation, State
@@ -140,7 +140,7 @@ class SupportDeskAction(Action):
     )
     priority: Optional[PriorityName] = Field(default=None, description="Ticket priority.")
     queue: Optional[QueueName] = Field(default=None, description="Ticket routing queue.")
-    tags: list[str] = Field(
+    tags: list[Annotated[str, StringConstraints(max_length=MAX_TAG_LENGTH)]] = Field(
         default_factory=list, max_length=MAX_TAGS, description="Normalized ticket tags."
     )
     resolution_code: Optional[ResolutionName] = Field(
@@ -160,18 +160,14 @@ class SupportDeskAction(Action):
             return data
         normalized = dict(data)
         raw_tags = normalized.get("tags", []) or []
-        if not isinstance(raw_tags, (list, tuple)):
-            raise ValueError("tags must be a list of strings")
-        # Reject oversized lists before normalizing so a huge payload is not
-        # walked or deduplicated.
-        if len(raw_tags) > MAX_TAGS:
-            raise ValueError(f"at most {MAX_TAGS} tags are allowed")
+        # Leave oversized or malformed input untouched so the field constraints
+        # reject it as a normal validation error, without walking a huge list.
+        if not isinstance(raw_tags, (list, tuple)) or len(raw_tags) > MAX_TAGS:
+            return normalized
         deduped_tags: list[str] = []
         seen: set[str] = set()
         for tag in raw_tags:
             clean_tag = str(tag).strip().lower()
-            if len(clean_tag) > MAX_TAG_LENGTH:
-                raise ValueError(f"each tag must be at most {MAX_TAG_LENGTH} characters")
             if clean_tag and clean_tag not in seen:
                 seen.add(clean_tag)
                 deduped_tags.append(clean_tag)
