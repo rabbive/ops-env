@@ -9,7 +9,7 @@ description = "Support desk triage environment for OpenEnv"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-  "openenv-core @ git+https://github.com/meta-pytorch/OpenEnv.git@main",
+  "openenv-core @ git+https://github.com/meta-pytorch/OpenEnv.git@2faae32750487168419afb4f1f8dc4a9efaac5c7",
   "fastapi>=0.115.0",
   "openai>=1.54.0",
   "pydantic>=2.9.0",

@@ -4,3 +4,15 @@ __pycache__
 .pytest_cache
 outputs
 *.pyc
+
+# Local secrets and tooling state must never reach the build context.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store
+.claude
+.conductor
+.cursor
+*.egg-info
